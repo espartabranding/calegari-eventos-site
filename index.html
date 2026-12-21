@@ -131,8 +131,8 @@ header.s{background:#111}
 .m33{grid-area:8/10/span 2/span 5}
 .m34{grid-area:7/10/span 1/span 2}
 .m35{grid-area:8/15/span 2/span 4}
-.mosaic{opacity:.52}
-.hero::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,10,0) 45%,rgba(10,10,10,.85) 82%,#0a0a0a 100%),linear-gradient(90deg,rgba(10,10,10,.8) 0%,rgba(10,10,10,.45) 48%,rgba(10,10,10,.05) 100%)}
+.mosaic{opacity:.74}
+.hero::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,10,0) 45%,rgba(10,10,10,.85) 82%,#0a0a0a 100%),linear-gradient(90deg,rgba(10,10,10,.72) 0%,rgba(10,10,10,.32) 50%,rgba(10,10,10,0) 100%)}
 .call-box{position:absolute;inset:0;z-index:3;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;gap:clamp(24px,2.6vw,40px);padding:0 max(32px,calc((100vw - 1280px)/2 + 32px))}
 .call-bg{position:absolute;inset:0;margin:0;z-index:0;background:#000}
 .call-bg img{opacity:0!important}.call-bg img.on{opacity:.22!important}
@@ -157,6 +157,14 @@ header.s{transform:none}
 /* movimento nas fotos: Ken Burns e traveling */
 figure img{will-change:transform;animation:kb-in 22s ease-in-out infinite alternate;animation-play-state:paused}
 figure.play img{animation-play-state:running}
+@keyframes hz-a{0%{transform:scale(1.05) translate(0,0)}100%{transform:scale(1.32) translate(-6%,-4%)}}
+@keyframes hz-b{0%{transform:scale(1.3) translate(6%,3%)}100%{transform:scale(1.05) translate(-2%,-2%)}}
+@keyframes hz-c{0%{transform:scale(1.22) translateX(-9%)}100%{transform:scale(1.22) translateX(9%)}}
+@keyframes hz-d{0%{transform:scale(1.22) translateY(7%)}100%{transform:scale(1.22) translateY(-7%)}}
+#mosaic>figure img{animation:hz-a 7s ease-in-out infinite alternate}
+#mosaic>figure:nth-of-type(4n+2) img{animation-name:hz-c;animation-duration:6s}
+#mosaic>figure:nth-of-type(4n+3) img{animation-name:hz-b;animation-duration:8s}
+#mosaic>figure:nth-of-type(4n+4) img{animation-name:hz-d;animation-duration:6.5s}
 @keyframes kb-in{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.2) translate(-3%,-2%)}}
 @keyframes kb-out{from{transform:scale(1.2) translate(3%,2%)}to{transform:scale(1.04) translate(0,0)}}
 @keyframes trav-x{from{transform:scale(1.16) translateX(-5%)}to{transform:scale(1.16) translateX(5%)}}
@@ -257,19 +265,16 @@ main>section.intro{border-radius:0;margin-top:0;padding-top:var(--sp7)}
 .track.drag *{pointer-events:none}
 
 /* tipos de evento */
-.evc{flex:0 0 min(360px,82vw);height:520px;border-radius:var(--r);overflow:hidden;position:relative;scroll-snap-align:start;background:#111}
-.evc figure{position:absolute;inset:0}
+.evc{flex:0 0 min(340px,80vw);scroll-snap-align:start;display:flex;flex-direction:column}
+.evc figure{aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:#eee}
 .evc figure img{transition:transform 1s ease}
-.evc:hover figure img{transform:scale(1.04)}
-.evc figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.9) 75%)}
-.evc-in{position:absolute;left:0;right:0;bottom:0;padding:var(--sp4) var(--sp4) var(--sp4);display:flex;flex-direction:column;gap:var(--sp1);color:#fff}
-.evc-in .ico{margin-bottom:var(--sp1)}
-.evc h3{font-size:1.375rem;font-weight:600;letter-spacing:-.015em;line-height:1.2}
-.evc p{font-size:.9375rem;line-height:1.5;color:#dadada}
-.evc ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--sp1)}
-.evc li{font-size:.75rem;font-weight:600;background:rgba(255,255,255,.14);padding:5px 10px;border-radius:999px}
-.evc-case{font-size:.8125rem;color:#bdbdbd}
-.evc .pill{align-self:flex-start;margin-top:var(--sp2)}
+.evc:hover figure img{transform:scale(1.05)}
+.evc-in{padding-top:var(--sp3);display:flex;flex-direction:column;gap:var(--sp1);flex:1}
+.evc h3{font-size:1.25rem;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.evc p{font-size:.9375rem;line-height:1.6;color:var(--mute)}
+.lnk{display:inline-flex;align-items:center;gap:var(--sp1);margin-top:auto;padding-top:var(--sp2);font-weight:600;font-size:.9375rem;color:var(--ink);text-decoration:none}
+.lnk .ico{--s:32px}
+.lnk:hover .ico{transform:translateX(4px)}
 
 /* equipamentos: lista à direita troca a foto à esquerda */
 .gear2{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp6);margin-top:var(--sp6);align-items:stretch}
@@ -299,6 +304,22 @@ main>section.intro{border-radius:0;margin-top:0;padding-top:var(--sp7)}
 .pmq figure{flex:0 0 auto;width:320px;height:220px;border-radius:var(--r-sm);overflow:hidden}
 @keyframes mq{to{transform:translateX(-50%)}}
 
+/* títulos: palavras sobem uma a uma */
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.split .w>span{display:inline-block;transform:translateY(110%);transition:transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.split.in .w>span{transform:none}
+.sub.rise{transition-delay:.25s}
+/* como trabalhamos */
+.proc{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp4);margin-top:var(--sp6)}
+.proc li{display:flex;flex-direction:column;gap:var(--sp1)}
+.proc .ico{margin-bottom:var(--sp2)}
+.proc b{font-size:1.125rem;font-weight:600;line-height:1.3}
+.proc span{font-size:.9375rem;line-height:1.6;color:var(--mute)}
+.proc-ph{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:var(--sp2);margin-top:var(--sp6);height:360px}
+.proc-ph figure{border-radius:var(--r);overflow:hidden;background:#111}
+.proc-cta{display:flex;justify-content:space-between;align-items:center;gap:var(--sp4);margin-top:var(--sp6);padding:var(--sp4) var(--sp5);background:#F5F5F5;border-radius:var(--r)}
+.proc-cta p{font-size:1rem;line-height:1.6;color:var(--mute);max-width:60ch}
+.proc-cta b{color:var(--ink);font-weight:600}
 /* bastidores */
 .back2{display:grid;grid-template-columns:5fr 7fr;gap:var(--sp7);align-items:center}
 .back-txt .steps{margin-top:var(--sp5)}
@@ -314,10 +335,13 @@ main>section.intro{border-radius:0;margin-top:0;padding-top:var(--sp7)}
 .cs figure img{transition:transform 1s ease}
 .cs:hover figure img{transform:scale(1.04)}
 .cs h3{font-size:1.125rem;font-weight:600;line-height:1.3}
+.dark .cs p{color:var(--mute-d)}
+.clients-lbl{margin-top:var(--sp7)}
+.clients-lbl span{font-size:.875rem;font-weight:600;color:var(--mute-d);letter-spacing:.02em}
 .cs p{font-size:.9375rem;color:var(--mute);margin-top:4px}
 
 /* clientes */
-.mq{overflow:hidden;margin-top:var(--sp6);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq{overflow:hidden;margin-top:var(--sp3);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .mq-in{display:flex;align-items:center;gap:var(--sp6);width:max-content;animation:mq 50s linear infinite}
 .mq span{font-size:clamp(1.5rem,2.4vw,2.25rem);font-weight:600;letter-spacing:-.02em;white-space:nowrap;color:#e8e8e8}
 
@@ -338,7 +362,6 @@ main>section.intro{border-radius:0;margin-top:0;padding-top:var(--sp7)}
 .faq3 summary .ico{--s:36px}
 .faq3 details[open] summary .ico{transform:rotate(45deg)}
 .faq3 details p{padding:0 var(--sp7) var(--sp3) var(--sp3);color:var(--mute);line-height:1.65;font-size:1rem}
-#duvidas{padding-top:0 !important;border-radius:0 !important;margin-top:0 !important}
 
 /* orçamento */
 .quote3{display:grid;grid-template-columns:5fr 7fr;gap:var(--sp7);align-items:start}
@@ -390,10 +413,9 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   .head2{flex-direction:column;align-items:flex-start;gap:var(--sp3);margin-bottom:var(--sp5)}
   .gear-ph{min-height:320px}.gear-li{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--sp4)}.gi{padding:var(--sp2) 0}
   .pans{padding:var(--sp5) 16px 0}.pan{top:84px;height:72vh}.pan-t{left:var(--sp3);right:var(--sp3);bottom:var(--sp4)}.pan-ph::after{background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.1) 72%)}
-  .back-ph{height:420px}.steps.two{grid-template-columns:1fr}
+  .proc{grid-template-columns:1fr 1fr;gap:var(--sp4) var(--sp3)}.proc-ph{grid-template-columns:1fr 1fr;height:auto;grid-auto-rows:200px}.proc-ph figure:first-child{grid-column:1/3}.proc-cta{flex-direction:column;align-items:flex-start;padding:var(--sp4)}
   .faq3 details p{padding-right:var(--sp3)}.faq-side{position:static}
   form{padding:var(--sp3);grid-template-columns:1fr}
-  .evc{height:500px}
   section{padding:80px 0}
 }
 @media (max-width:560px){.gear-li{grid-template-columns:1fr}.wrap{padding:0 20px}.svc4{grid-template-columns:repeat(2,1fr)}.evc{flex-basis:84vw}.cs{flex-basis:80vw}}
@@ -445,7 +467,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   <div class="wrap nav">
     <a href="#top" class="logo" aria-label="Calegari Eventos, início"><svg class="lg" role="img" aria-label="Calegari Eventos"><use href="#lg-h"/></svg></a>
     <nav class="menu" id="menu">
-      <a href="#tipos">Tipos de evento</a><a href="#equipamentos">Equipamentos</a><a href="#experiencia">A experiência</a><a href="#eventos">Eventos realizados</a><a href="#empresas">Para empresas</a>
+      <a href="#tipos">Tipos de evento</a><a href="#equipamentos">Equipamentos</a><a href="#experiencia">A experiência</a><a href="#eventos">Eventos realizados</a><a href="#processo">Como trabalhamos</a>
     </nav>
     <a href="#orcamento" class="btn">Pedir orçamento</a>
     <button class="burger" aria-label="Abrir menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
@@ -504,7 +526,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 <section class="intro" id="calegari">
   <div class="wrap intro-g">
     <div>
-      <h2 class="statement rise">A parceira de audiovisual de quem quer <em>impressionar no palco.</em></h2>
+      <h2 class="statement">A parceira de audiovisual de quem quer <em>impressionar no palco.</em></h2>
       <p class="lead rise">LED, som, luz, palco, transmissão ao vivo e projeto 3D em um só contrato, com uma equipe técnica do projeto ao último aplauso. Para empresas, agências, produtoras e cerimoniais do Triângulo Mineiro.</p>
       <ul class="trio">
         <li class="rise"><i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></i><div><b>Segurança</b><span>Estrutura conferida e equipamento testado antes de abrir as portas.</span></div></li>
@@ -514,169 +536,70 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     </div>
     <figure class="intro-ph rise"><img src="img/palco-cmaa-aereo.webp" alt="Palco montado pela Calegari visto de cima" loading="lazy"></figure>
   </div>
-  <ul class="svc4 wrap"><li class="rise"><a href="#equipamentos"><figure><img src="img/nobel.webp" alt="Painéis de LED" loading="lazy"></figure><span>Painéis de LED</span></a></li><li class="rise"><a href="#equipamentos"><figure><img src="img/show-led-line-array.webp" alt="Sonorização" loading="lazy"></figure><span>Sonorização</span></a></li><li class="rise"><a href="#equipamentos"><figure><img src="img/teatro-beams.webp" alt="Iluminação cênica" loading="lazy"></figure><span>Iluminação cênica</span></a></li><li class="rise"><a href="#equipamentos"><figure><img src="img/palco-ceu-aberto.webp" alt="Palco e estrutura" loading="lazy"></figure><span>Palco e estrutura</span></a></li><li class="rise"><a href="#equipamentos"><figure><img src="img/show-aniversario-uberlandia.webp" alt="Transmissão ao vivo" loading="lazy"></figure><span>Transmissão ao vivo</span></a></li><li class="rise"><a href="#equipamentos"><figure><img src="img/palco-cmaa-aereo.webp" alt="Projeto 3D" loading="lazy"></figure><span>Projeto 3D</span></a></li></ul>
 </section>
 
 <!-- TIPOS DE EVENTO (carrossel) -->
 <section class="light" id="tipos">
   <div class="wrap head2">
-    <div><h2 class="h2 rise">Qual é o seu evento?</h2><p class="sub rise">Arraste para o lado e veja o que a Calegari entrega em cada tipo de evento.</p></div>
+    <div><h2 class="h2">Qual é o seu evento?</h2><p class="sub rise">Arraste para o lado e veja o que a Calegari entrega em cada tipo de evento.</p></div>
     <div class="arrows dk"><button type="button" class="arr" data-dir="-1" data-for="evTrack" aria-label="Anterior"><i class="ico flip"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></button><button type="button" class="arr" data-dir="1" data-for="evTrack" aria-label="Próximo"><i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></button></div>
   </div>
   <div class="track" id="evTrack">
       <article class="evc">
         <figure><img src="img/convencao-led.webp" alt="Convenções de vendas" loading="lazy"></figure>
-        <div class="evc-in">
-          <i class="ico w"><svg class="ic" aria-hidden="true"><use href="#i-board"/></svg></i>
-          <h3>Convenções de vendas</h3>
-          <p>Plenária com cenografia em LED, som que alcança cada lugar e luz que dá ritmo ao roteiro. A sua equipe comercial sai motivada e alinhada.</p>
-          <ul><li>Fundo de palco e laterais em LED</li><li>Som para plenária e microfones sem fio</li><li>Iluminação cênica com a cor da marca</li></ul>
-          <span class="evc-case">Já realizado: Arena Valley 2025 · Talk Show AgroBelts 2026</span>
-          <a href="#orcamento" class="pill" data-tipo="Convenções de vendas">Pedir orçamento <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
-        </div>
+        <div class="evc-in"><h3>Convenções de vendas</h3><p>Plenária com cenografia em LED, som que alcança cada lugar e luz que dá ritmo ao roteiro. A sua equipe comercial sai motivada e alinhada.</p><a href="#orcamento" class="lnk" data-tipo="Convenções de vendas">Pedir orçamento <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
       </article>
       <article class="evc">
         <figure><img src="img/nobel.webp" alt="Premiações" loading="lazy"></figure>
-        <div class="evc-in">
-          <i class="ico w"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg></i>
-          <h3>Premiações</h3>
-          <p>O momento de cada premiado pede palco de protagonista: LED em grande formato, túnel de entrada, luz de destaque e efeitos.</p>
-          <ul><li>Painéis de LED de grande formato</li><li>Túnel de LED para a entrada</li><li>Dois palcos integrados</li></ul>
-          <span class="evc-case">Já realizado: Polo Nobel 2025</span>
-          <a href="#orcamento" class="pill" data-tipo="Premiações">Pedir orçamento <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
-        </div>
+        <div class="evc-in"><h3>Premiações</h3><p>O momento de cada premiado pede palco de protagonista: LED em grande formato, túnel de entrada, luz de destaque e efeitos.</p><a href="#orcamento" class="lnk" data-tipo="Premiações">Pedir orçamento <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
       </article>
       <article class="evc">
         <figure><img src="img/operacao-mesas.webp" alt="SIPAT e treinamentos" loading="lazy"></figure>
-        <div class="evc-in">
-          <i class="ico w"><svg class="ic" aria-hidden="true"><use href="#i-helmet"/></svg></i>
-          <h3>SIPAT e treinamentos</h3>
-          <p>Conteúdo claro para todos os turnos, com som limpo, telas legíveis e uma operação técnica que deixa o RH tranquilo.</p>
-          <ul><li>Painel de LED ou telão</li><li>Som para auditório e galpão</li><li>Microfones sem fio</li></ul>
-          <span class="evc-case">Já realizado: SIPAT Valley</span>
-          <a href="#orcamento" class="pill" data-tipo="SIPAT e treinamentos">Pedir orçamento <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
-        </div>
+        <div class="evc-in"><h3>SIPAT e treinamentos</h3><p>Conteúdo claro para todos os turnos, com som limpo, telas legíveis e uma operação técnica que deixa o RH tranquilo.</p><a href="#orcamento" class="lnk" data-tipo="SIPAT e treinamentos">Pedir orçamento <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
       </article>
       <article class="evc">
         <figure><img src="img/innovation-day.webp" alt="Lançamentos e ativações" loading="lazy"></figure>
-        <div class="evc-in">
-          <i class="ico w"><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg></i>
-          <h3>Lançamentos e ativações</h3>
-          <p>A marca no centro do evento: LED de boas-vindas, cenografia luminosa e som na medida para apresentar o que é novo.</p>
-          <ul><li>LED de boas-vindas e cenografia</li><li>Som e microfones</li><li>Luz de ambientação</li></ul>
-          <span class="evc-case">Já realizado: Innovation Day AgroBelts</span>
-          <a href="#orcamento" class="pill" data-tipo="Lançamentos e ativações">Pedir orçamento <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
-        </div>
+        <div class="evc-in"><h3>Lançamentos e ativações</h3><p>A marca no centro do evento: LED de boas-vindas, cenografia luminosa e som na medida para apresentar o que é novo.</p><a href="#orcamento" class="lnk" data-tipo="Lançamentos e ativações">Pedir orçamento <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
       </article>
       <article class="evc">
         <figure><img src="img/confra-holding.webp" alt="Confraternizações de fim de ano" loading="lazy"></figure>
-        <div class="evc-in">
-          <i class="ico w"><svg class="ic" aria-hidden="true"><use href="#i-glass"/></svg></i>
-          <h3>Confraternizações de fim de ano</h3>
-          <p>A celebração da sua equipe com palco, LED, luz de festa e som para os discursos e para a pista.</p>
-          <ul><li>Palco com LED</li><li>Luz de festa e ambientação</li><li>Som para discursos e música</li></ul>
-          <span class="evc-case">Já realizado: Confra Algar Holding 2025 · Confraternização Ecovias</span>
-          <a href="#orcamento" class="pill" data-tipo="Confraternizações de fim de ano">Pedir orçamento <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
-        </div>
+        <div class="evc-in"><h3>Confraternizações de fim de ano</h3><p>A celebração da sua equipe com palco, LED, luz de festa e som para os discursos e para a pista.</p><a href="#orcamento" class="lnk" data-tipo="Confraternizações de fim de ano">Pedir orçamento <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
       </article>
       <article class="evc">
         <figure><img src="img/dia-de-campo.webp" alt="Dias de campo e feiras agro" loading="lazy"></figure>
-        <div class="evc-in">
-          <i class="ico w"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg></i>
-          <h3>Dias de campo e feiras agro</h3>
-          <p>Estrutura completa a céu aberto, com som pensado para áreas amplas e telas visíveis de dia, para receber produtores e parceiros.</p>
-          <ul><li>Som para áreas abertas</li><li>LED e telas para demonstrações</li><li>Estrutura em tenda</li></ul>
-          <span class="evc-case">Já realizado: A Hora de Plantar · Arena Valley · Cidade do Agro</span>
-          <a href="#orcamento" class="pill" data-tipo="Dias de campo e feiras agro">Pedir orçamento <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
-        </div>
+        <div class="evc-in"><h3>Dias de campo e feiras agro</h3><p>Estrutura completa a céu aberto, com som pensado para áreas amplas e telas visíveis de dia, para receber produtores e parceiros.</p><a href="#orcamento" class="lnk" data-tipo="Dias de campo e feiras agro">Pedir orçamento <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
       </article>
       <article class="evc">
         <figure><img src="img/talkshow.webp" alt="Congressos e simpósios" loading="lazy"></figure>
-        <div class="evc-in">
-          <i class="ico w"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></i>
-          <h3>Congressos e simpósios</h3>
-          <p>Plenárias, salas paralelas e transmissão para quem acompanha de longe, com operação técnica em todas as sessões.</p>
-          <ul><li>LED e telas por sala</li><li>Som de plenária</li><li>Microfones para mesa e plateia</li></ul>
-          <span class="evc-case">Já realizado: Arena Valley 2025</span>
-          <a href="#orcamento" class="pill" data-tipo="Congressos e simpósios">Pedir orçamento <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
-        </div>
+        <div class="evc-in"><h3>Congressos e simpósios</h3><p>Plenárias, salas paralelas e transmissão para quem acompanha de longe, com operação técnica em todas as sessões.</p><a href="#orcamento" class="lnk" data-tipo="Congressos e simpósios">Pedir orçamento <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
       </article>
       <article class="evc">
         <figure><img src="img/palco-cmaa-aereo.webp" alt="Shows e festivais" loading="lazy"></figure>
-        <div class="evc-in">
-          <i class="ico w"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg></i>
-          <h3>Shows e festivais</h3>
-          <p>Palco de festival com cobertura, torres e treliças Q30, line arrays suspensos e moving heads para grandes públicos.</p>
-          <ul><li>Palco com cobertura</li><li>Torres e treliças Q30</li><li>Line arrays e subgraves</li></ul>
-          <span class="evc-case">Já realizado: Festival Timbre · Festival de Inverno · Fundinho Festival 2025</span>
-          <a href="#orcamento" class="pill" data-tipo="Shows e festivais">Pedir orçamento <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
-        </div>
+        <div class="evc-in"><h3>Shows e festivais</h3><p>Palco de festival com cobertura, torres e treliças Q30, line arrays suspensos e moving heads para grandes públicos.</p><a href="#orcamento" class="lnk" data-tipo="Shows e festivais">Pedir orçamento <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
       </article>
       <article class="evc">
         <figure><img src="img/teatro-beams.webp" alt="Eventos culturais e teatro" loading="lazy"></figure>
-        <div class="evc-in">
-          <i class="ico w"><svg class="ic" aria-hidden="true"><use href="#i-mask"/></svg></i>
-          <h3>Eventos culturais e teatro</h3>
-          <p>Luz cênica que valoriza cada cena, som com clareza para a plateia e imagem no fundo do palco.</p>
-          <ul><li>Moving heads e refletores</li><li>Som para teatro</li><li>Projeção e LED</li></ul>
-          <span class="evc-case">Já realizado: Mostra Artística 35 anos</span>
-          <a href="#orcamento" class="pill" data-tipo="Eventos culturais e teatro">Pedir orçamento <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
-        </div>
+        <div class="evc-in"><h3>Eventos culturais e teatro</h3><p>Luz cênica que valoriza cada cena, som com clareza para a plateia e imagem no fundo do palco.</p><a href="#orcamento" class="lnk" data-tipo="Eventos culturais e teatro">Pedir orçamento <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
       </article>
       <article class="evc">
         <figure><img src="img/mostra-artistica.webp" alt="Formaturas e eventos escolares" loading="lazy"></figure>
-        <div class="evc-in">
-          <i class="ico w"><svg class="ic" aria-hidden="true"><use href="#i-grad"/></svg></i>
-          <h3>Formaturas e eventos escolares</h3>
-          <p>A emoção das famílias com telão, som e luz em ginásios, teatros e salões.</p>
-          <ul><li>Telão ou painel de LED</li><li>Som para ginásio e salão</li><li>Luz de palco</li></ul>
-          <span class="evc-case">Já realizado: Mostra Artística 35 anos</span>
-          <a href="#orcamento" class="pill" data-tipo="Formaturas e eventos escolares">Pedir orçamento <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
-        </div>
+        <div class="evc-in"><h3>Formaturas e eventos escolares</h3><p>A emoção das famílias com telão, som e luz em ginásios, teatros e salões.</p><a href="#orcamento" class="lnk" data-tipo="Formaturas e eventos escolares">Pedir orçamento <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
       </article>
       <article class="evc">
         <figure><img src="img/festival.webp" alt="Eventos em shopping e praças" loading="lazy"></figure>
-        <div class="evc-in">
-          <i class="ico w"><svg class="ic" aria-hidden="true"><use href="#i-store"/></svg></i>
-          <h3>Eventos em shopping e praças</h3>
-          <p>Palco montado no meio do público, com LED, som e luz para atrair quem passa e encantar quem fica.</p>
-          <ul><li>Palco com estrutura</li><li>LED de fundo</li><li>Som para área aberta</li></ul>
-          <span class="evc-case">Já realizado: Festival no Center Shopping · Aniversário de Uberlândia</span>
-          <a href="#orcamento" class="pill" data-tipo="Eventos em shopping e praças">Pedir orçamento <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
-        </div>
+        <div class="evc-in"><h3>Eventos em shopping e praças</h3><p>Palco montado no meio do público, com LED, som e luz para atrair quem passa e encantar quem fica.</p><a href="#orcamento" class="lnk" data-tipo="Eventos em shopping e praças">Pedir orçamento <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
       </article>
       <article class="evc">
         <figure><img src="img/ecovias.webp" alt="Inaugurações e eventos institucionais" loading="lazy"></figure>
-        <div class="evc-in">
-          <i class="ico w"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></i>
-          <h3>Inaugurações e eventos institucionais</h3>
-          <p>Autoridades, imprensa e convidados com som impecável, telas e operação técnica pontual.</p>
-          <ul><li>Som e microfones</li><li>Painel de LED</li><li>Estrutura para área externa</li></ul>
-          <span class="evc-case">Já realizado: Duplicação da BR-050 · Ecovias</span>
-          <a href="#orcamento" class="pill" data-tipo="Inaugurações e eventos institucionais">Pedir orçamento <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
-        </div>
+        <div class="evc-in"><h3>Inaugurações e eventos institucionais</h3><p>Autoridades, imprensa e convidados com som impecável, telas e operação técnica pontual.</p><a href="#orcamento" class="lnk" data-tipo="Inaugurações e eventos institucionais">Pedir orçamento <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
       </article>
       <article class="evc">
         <figure><img src="img/palco-ceu-aberto.webp" alt="Eventos religiosos" loading="lazy"></figure>
-        <div class="evc-in">
-          <i class="ico w"><svg class="ic" aria-hidden="true"><use href="#i-church"/></svg></i>
-          <h3>Eventos religiosos</h3>
-          <p>Celebrações com palco, som e LED para que toda a comunidade veja e ouça cada momento.</p>
-          <ul><li>Palco e estrutura</li><li>Som para grandes públicos</li><li>LED e transmissão</li></ul>
-          <span class="evc-case">Já realizado: Celebração de Nossa Senhora Aparecida</span>
-          <a href="#orcamento" class="pill" data-tipo="Eventos religiosos">Pedir orçamento <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
-        </div>
+        <div class="evc-in"><h3>Eventos religiosos</h3><p>Celebrações com palco, som e LED para que toda a comunidade veja e ouça cada momento.</p><a href="#orcamento" class="lnk" data-tipo="Eventos religiosos">Pedir orçamento <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
       </article>
       <article class="evc">
         <figure><img src="img/parque-alegria.webp" alt="Família e infantil" loading="lazy"></figure>
-        <div class="evc-in">
-          <i class="ico w"><svg class="ic" aria-hidden="true"><use href="#i-balloon"/></svg></i>
-          <h3>Família e infantil</h3>
-          <p>Arenas e espaços amplos com som, LED e luz para eventos que reúnem crianças e famílias.</p>
-          <ul><li>Som para arenas</li><li>LED e telões</li><li>Iluminação</li></ul>
-          <span class="evc-case">Já realizado: Parque da Alegria</span>
-          <a href="#orcamento" class="pill" data-tipo="Família e infantil">Pedir orçamento <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
-        </div>
+        <div class="evc-in"><h3>Família e infantil</h3><p>Arenas e espaços amplos com som, LED e luz para eventos que reúnem crianças e famílias.</p><a href="#orcamento" class="lnk" data-tipo="Família e infantil">Pedir orçamento <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
       </article>
   </div>
 </section>
@@ -684,7 +607,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 <!-- EQUIPAMENTOS (foto fixa + lista) -->
 <section class="light" id="equipamentos">
   <div class="wrap">
-    <h2 class="h2 rise">Tecnologia de palco para cada tipo de evento.</h2>
+    <h2 class="h2">Tecnologia de palco para cada tipo de evento.</h2>
     <p class="sub rise">Equipamentos organizados em cases, revisados antes de cada saída e operados por técnicos que conhecem cada peça.</p>
     <div class="gear2">
       <div class="gear-ph"><div class="gear-ph-in"><img src="img/nobel.webp" alt="Painéis de LED" data-g="0" class="on" loading="lazy"><img src="img/festival-timbre-rig.webp" alt="Sonorização" data-g="1" loading="lazy"><img src="img/show-beams-vermelho.webp" alt="Iluminação cênica" data-g="2" loading="lazy"><img src="img/palco-ceu-aberto.webp" alt="Palco e estrutura" data-g="3" loading="lazy"><img src="img/show-aniversario-uberlandia.webp" alt="Vídeo e transmissão" data-g="4" loading="lazy"><img src="img/mesa-de-som.webp" alt="Operação técnica" data-g="5" loading="lazy"></div></div>
@@ -695,7 +618,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 <!-- A EXPERIÊNCIA (painéis em tela cheia) -->
 <section class="dark curve" id="experiencia">
-  <div class="wrap"><h2 class="h2 rise">O seu evento, momento a momento.</h2><p class="sub rise">Do instante em que as portas se abrem até o último aplauso.</p></div>
+  <div class="wrap"><h2 class="h2">O seu evento, momento a momento.</h2><p class="sub rise">Do instante em que as portas se abrem até o último aplauso.</p></div>
   <div class="pans">
     <article class="pan">
       <figure class="pan-ph"><img src="img/innovation-day.webp" alt="Innovation Day AgroBelts 2025" loading="lazy"></figure>
@@ -710,10 +633,6 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       <div class="pan-t rise"><i class="ico w"><svg class="ic" aria-hidden="true"><use href="#i-som"/></svg></i><h3>Cada palavra, cada nota.</h3><p>Do palestrante à banda, o som chega claro até a última fileira, com técnicos ajustando tudo ao vivo.</p><span>Festival Timbre</span></div>
     </article>
     <article class="pan">
-      <figure class="pan-ph"><img src="img/publico-emocao.webp" alt="Shows e festivais em Uberlândia" loading="lazy"></figure>
-      <div class="pan-t rise"><i class="ico w"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></i><h3>O público vira parte do show.</h3><p>Quando imagem, som e luz trabalham juntos, a plateia deixa de assistir e passa a viver o evento.</p><span>Shows e festivais em Uberlândia</span></div>
-    </article>
-    <article class="pan">
       <figure class="pan-ph"><img src="img/festival.webp" alt="Festival no Center Shopping Uberlândia" loading="lazy"></figure>
       <div class="pan-t rise"><i class="ico w"><svg class="ic" aria-hidden="true"><use href="#i-live"/></svg></i><h3>Quem não está lá também vive.</h3><p>A transmissão ao vivo leva o evento para telões externos, salas extras e outras cidades.</p><span>Festival no Center Shopping Uberlândia</span></div>
     </article>
@@ -721,64 +640,45 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 </section>
 
 
-<!-- BASTIDORES -->
-<section class="light" id="bastidores">
-  <div class="wrap back2">
-    <div class="back-txt">
-      <h2 class="h2 rise">Por trás de cada grande show, uma grande operação.</h2>
-      <p class="sub rise">Medidas, pontos de montagem, torres, cargas e logística definidos antes. Você aprova em 3D e recebe o evento pronto, testado e no horário.</p>
-      <ul class="steps">
-        <li class="rise"><i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-3d"/></svg></i><div><b>Projeto antes do palco</b><span>Medidas, cargas e posição de cada equipamento aprovadas em 3D.</span></div></li>
-        <li class="rise"><i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-case"/></svg></i><div><b>Equipamento de qualidade</b><span>LED, som e luz revisados e transportados em cases.</span></div></li>
-        <li class="rise"><i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-op"/></svg></i><div><b>Equipe experiente</b><span>Técnicos que montam, ensaiam, operam e desmontam.</span></div></li>
-        <li class="rise"><i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></i><div><b>Pontualidade</b><span>Tudo pronto e testado antes do primeiro convidado.</span></div></li>
-      </ul>
+<!-- COMO TRABALHAMOS -->
+<section class="light" id="processo">
+  <div class="wrap">
+    <h2 class="h2">Como a Calegari trabalha.</h2>
+    <p class="sub rise">Um processo claro do primeiro contato ao fim do evento, com o mesmo padrão para eventos únicos ou para o calendário inteiro da sua empresa.</p>
+    <ol class="proc">
+      <li class="rise"><i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></i><b>Briefing e proposta</b><span>Você conta o que precisa e recebe a proposta técnica e comercial item a item.</span></li>
+      <li class="rise"><i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-3d"/></svg></i><b>Projeto 3D</b><span>Palco, luz, LED e cargas desenhados para você aprovar com a sua equipe.</span></li>
+      <li class="rise"><i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-op"/></svg></i><b>Montagem e operação</b><span>Equipe experiente monta, ensaia e opera do primeiro ao último minuto.</span></li>
+      <li class="rise"><i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></i><b>Tudo no horário</b><span>Evento pronto e testado antes do primeiro convidado, e desmontagem organizada.</span></li>
+    </ol>
+    <div class="proc-ph">
+      <figure class="wipe"><img src="img/equipe-montagem.webp" alt="Equipe montando treliças" loading="lazy"></figure>
+      <figure class="wipe"><img src="img/cases-calegari.webp" alt="Equipamentos em cases identificados Calegari" loading="lazy"></figure>
+      <figure class="wipe"><img src="img/mesa-de-luz.webp" alt="Mesa de luz em operação" loading="lazy"></figure>
     </div>
-    <div class="back-ph">
-      <figure class="bp1 rise"><img src="img/equipe-montagem.webp" alt="Equipe montando treliças" loading="lazy"></figure>
-      <figure class="bp2 rise"><img src="img/cases-calegari.webp" alt="Equipamentos em cases identificados Calegari" loading="lazy"></figure>
-      <figure class="bp3 rise"><img src="img/mesa-de-luz.webp" alt="Mesa de luz" loading="lazy"></figure>
-    </div>
+    <div class="proc-cta rise"><p><b>Sua empresa precisa cadastrar fornecedor?</b> A Calegari envia a documentação completa e planeja com você o calendário anual.</p><a class="pill dk" href="https://wa.me/5534996726899?text=Ol%C3%A1%2C%20quero%20cadastrar%20a%20Calegari%20como%20fornecedor%20da%20minha%20empresa." target="_blank" rel="noopener">Solicitar documentação <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
   </div>
 </section>
 
 <!-- EVENTOS REALIZADOS (carrossel) -->
-<section class="light" id="eventos">
+<section class="dark curve" id="eventos">
   <div class="wrap head2">
-    <div><h2 class="h2 rise">Palcos que a Calegari já acendeu.</h2><p class="sub rise">Veja mais no <a href="https://www.instagram.com/calegarieventos/" target="_blank" rel="noopener">Instagram @calegarieventos</a>.</p></div>
-    <div class="arrows dk"><button type="button" class="arr" data-dir="-1" data-for="csTrack" aria-label="Anterior"><i class="ico flip"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></button><button type="button" class="arr" data-dir="1" data-for="csTrack" aria-label="Próximo"><i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></button></div>
+    <div><h2 class="h2">Palcos que a Calegari já acendeu.</h2><p class="sub rise">Veja mais no <a href="https://www.instagram.com/calegarieventos/" target="_blank" rel="noopener">Instagram @calegarieventos</a>.</p></div>
+    <div class="arrows"><button type="button" class="arr" data-dir="-1" data-for="csTrack" aria-label="Anterior"><i class="ico flip"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></button><button type="button" class="arr" data-dir="1" data-for="csTrack" aria-label="Próximo"><i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></button></div>
   </div>
   <div class="track cs-track" id="csTrack"><article class="cs"><figure><img src="img/nobel.webp" alt="Polo Nobel 2025" loading="lazy"></figure><h3>Polo Nobel 2025</h3><p>Premiação com mais de 170 m² de LED</p></article><article class="cs"><figure><img src="img/talkshow.webp" alt="Talk Show AgroBelts 2026" loading="lazy"></figure><h3>Talk Show AgroBelts 2026</h3><p>3ª edição no Center Convention</p></article><article class="cs"><figure><img src="img/convencao-led.webp" alt="Arena Valley 2025" loading="lazy"></figure><h3>Arena Valley 2025</h3><p>3º ano seguido, em Uberaba</p></article><article class="cs"><figure><img src="img/festival-inverno.webp" alt="Festival de Inverno" loading="lazy"></figure><h3>Festival de Inverno</h3><p>ASCAU, Uberlândia</p></article><article class="cs"><figure><img src="img/show-aniversario-uberlandia.webp" alt="Aniversário de Uberlândia" loading="lazy"></figure><h3>Aniversário de Uberlândia</h3><p>LED e luz para milhares de pessoas</p></article><article class="cs"><figure><img src="img/ecovias.webp" alt="Duplicação da BR-050" loading="lazy"></figure><h3>Duplicação da BR-050</h3><p>Ecovias Minas Goiás, Catalão</p></article><article class="cs"><figure><img src="img/palco-cmaa-aereo.webp" alt="Palco Frenchmen Street" loading="lazy"></figure><h3>Palco Frenchmen Street</h3><p>CMAA</p></article><article class="cs"><figure><img src="img/confra-holding.webp" alt="Confra Algar Holding 2025" loading="lazy"></figure><h3>Confra Algar Holding 2025</h3><p>Fechamento de ano do Grupo Algar</p></article><article class="cs"><figure><img src="img/innovation-day.webp" alt="Innovation Day AgroBelts" loading="lazy"></figure><h3>Innovation Day AgroBelts</h3><p>Evento em tenda no campo</p></article><article class="cs"><figure><img src="img/gastro-rock.webp" alt="Gastro Rock de Inverno" loading="lazy"></figure><h3>Gastro Rock de Inverno</h3><p>Palco ao ar livre</p></article></div>
-</section>
-
-<!-- CLIENTES (faixa em movimento) — confirmar autorização de uso dos nomes -->
-<section class="dark curve clients3">
-  <div class="wrap"><h2 class="h2 rise">Marcas que sobem ao palco com a Calegari.</h2></div>
+  <div class="wrap clients-lbl"><span>Marcas que já subiram ao palco com a Calegari</span></div>
   <div class="mq" aria-label="Clientes: Algar, Siemens, Valley, Ecovias, Syngenta, AgroBelts, Brasal, CMAA, Aroeira Bioenergia, ACIUB, Center Shopping, Polo Negócios"><div class="mq-in"><span>Algar</span><span>Siemens</span><span>Valley</span><span>Ecovias</span><span>Syngenta</span><span>AgroBelts</span><span>Brasal</span><span>CMAA</span><span>Aroeira Bioenergia</span><span>ACIUB</span><span>Center Shopping</span><span>Polo Negócios</span><span>Algar</span><span>Siemens</span><span>Valley</span><span>Ecovias</span><span>Syngenta</span><span>AgroBelts</span><span>Brasal</span><span>CMAA</span><span>Aroeira Bioenergia</span><span>ACIUB</span><span>Center Shopping</span><span>Polo Negócios</span></div></div>
 </section>
 
-<!-- EMPRESAS -->
-<section class="light" id="empresas">
-  <div class="wrap corp3">
-    <div class="corp-ph rise"><figure><img src="img/operacao-mesas.webp" alt="Operação técnica em evento corporativo" loading="lazy"></figure></div>
-    <div>
-      <h2 class="h2 rise">Um parceiro para todo o seu calendário de eventos.</h2>
-      <p class="sub rise">Convenções, premiações, SIPAT, lançamentos e confraternizações com o mesmo padrão o ano inteiro, e orçamentos mais ágeis para a sua equipe.</p>
-      <ul class="steps two">
-        <li class="rise"><i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></i><div><b>Documentação completa</b><span>Para o cadastro de fornecedor.</span></div></li>
-        <li class="rise"><i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></i><div><b>Proposta item a item</b><span>Técnica e comercial, detalhada.</span></div></li>
-        <li class="rise"><i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-3d"/></svg></i><div><b>Projeto 3D</b><span>Para aprovação interna.</span></div></li>
-        <li class="rise"><i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></i><div><b>Calendário anual</b><span>Planejado em conjunto.</span></div></li>
-      </ul>
-      <a class="pill dk" href="https://wa.me/5534996726899?text=Ol%C3%A1%2C%20quero%20cadastrar%20a%20Calegari%20como%20fornecedor%20da%20minha%20empresa." target="_blank" rel="noopener">Solicitar documentação <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
-    </div>
-  </div>
-</section>
+
+
+
 
 <!-- DÚVIDAS -->
 <section class="light" id="duvidas">
   <div class="wrap faq3">
-    <div class="faq-side"><h2 class="h2 rise">Perguntas frequentes</h2><p class="sub rise">Não encontrou o que procurava? A equipe da Calegari responde pelo WhatsApp.</p><a class="pill dk rise" href="https://wa.me/5534996726899?text=Ol%C3%A1%2C%20tenho%20uma%20d%C3%BAvida%20sobre%20um%20evento." target="_blank" rel="noopener">Falar com a Calegari <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
+    <div class="faq-side"><h2 class="h2">Perguntas frequentes</h2><p class="sub rise">Não encontrou o que procurava? A equipe da Calegari responde pelo WhatsApp.</p><a class="pill dk rise" href="https://wa.me/5534996726899?text=Ol%C3%A1%2C%20tenho%20uma%20d%C3%BAvida%20sobre%20um%20evento." target="_blank" rel="noopener">Falar com a Calegari <i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
     <div>
       <details class="rise" open><summary>A Calegari fornece só o equipamento ou também a operação?<i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></i></summary><p>As duas coisas: projeto, equipamentos, montagem, operação durante o evento e desmontagem. Você contrata a experiência completa ou só o que precisar.</p></details>
       <details class="rise"><summary>A Calegari atende eventos fora de Uberlândia?<i class="ico"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></i></summary><p>Sim. A Calegari já levou estrutura para Uberaba, Catalão e outras cidades do Triângulo Mineiro e do Alto Paranaíba, e atende Goiânia, Rio Verde, Brasília e Ribeirão Preto sob consulta.</p></details>
@@ -794,7 +694,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 <section class="dark curve" id="orcamento">
   <div class="wrap quote3">
     <div>
-      <h2 class="statement rise">Vamos criar a experiência do <em>seu evento?</em></h2>
+      <h2 class="statement">Vamos criar a experiência do <em>seu evento?</em></h2>
       <p class="sub rise">Preencha os dados e a sua mensagem chega pronta no WhatsApp da Calegari, com as próximas etapas e a proposta para o seu evento.</p>
       <div class="contact3">
         <a href="https://wa.me/5534996726899" target="_blank" rel="noopener"><i class="ico w"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></i><span>(34) 99672-6899</span></a>
@@ -828,7 +728,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   <div class="wrap">
     <div class="ft">
       <div><a href="#top" class="logo"><svg class="lg" role="img" aria-label="Calegari Eventos"><use href="#lg-h"/></svg></a><p>Tecnologia que amplifica. Experiências audiovisuais para eventos em Uberlândia e região.</p></div>
-      <div><h4>Navegue</h4><ul><li><a href="#tipos">Tipos de evento</a></li><li><a href="#equipamentos">Equipamentos</a></li><li><a href="#experiencia">A experiência</a></li><li><a href="#eventos">Eventos</a></li><li><a href="#empresas">Para empresas</a></li></ul></div>
+      <div><h4>Navegue</h4><ul><li><a href="#tipos">Tipos de evento</a></li><li><a href="#equipamentos">Equipamentos</a></li><li><a href="#experiencia">A experiência</a></li><li><a href="#eventos">Eventos</a></li><li><a href="#processo">Como trabalhamos</a></li></ul></div>
       <div><h4>Contato</h4><ul><li><a href="https://wa.me/5534996726899" target="_blank" rel="noopener">(34) 99672-6899</a></li><li><a href="https://www.instagram.com/calegarieventos/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/calegarieventos" target="_blank" rel="noopener">Facebook</a></li></ul></div>
     </div>
     <div class="legal"><span>© <span id="y"></span> Calegari Eventos Ltda · CNPJ 28.955.779/0001-18 · Uberlândia, MG</span><a href="#">Política de privacidade</a></div>
@@ -847,6 +747,33 @@ addEventListener('scroll', () => $('header').classList.toggle('s', scrollY > inn
 $$('.menu a').forEach(a => a.addEventListener('click', () => $('#menu').classList.remove('open')));
 
 
+
+/* títulos: divide em palavras e anima quando entram na tela */
+(() => {
+  const heads = $$('.h2, .statement');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  heads.forEach(h => {
+    let i = 0;
+    const walk = node => {
+      [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(t => {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
+            const w = document.createElement('span'); w.className = 'w';
+            const inner = document.createElement('span'); inner.textContent = t; inner.style.setProperty('--d', (i++ * 0.06) + 's');
+            w.appendChild(inner); frag.appendChild(w);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1) walk(n);
+      });
+    };
+    walk(h); h.classList.add('split');
+  });
+  const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target); } }), {threshold: .25});
+  heads.forEach(h => o.observe(h));
+})();
 
 /* trilhos: arrastar com o mouse, setas e pré-preenchimento do tipo de evento */
 (() => {
