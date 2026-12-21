@@ -89,21 +89,46 @@ header.s{background:#111}
 .nav .btn{padding:12px 22px;font-size:.92rem}
 .burger{display:none;background:none;border:0;color:#fff;font-size:1.7rem;cursor:pointer}
 
-/* HERO: filas de fotos em movimento atrás do lettering */
-.hero{background:#0a0a0a;height:100svh;min-height:680px;position:relative;z-index:0;overflow:hidden;display:grid;place-items:center;padding-bottom:32px}
-.hrows{position:absolute;inset:0 0 32px;display:flex;flex-direction:column;justify-content:center;gap:16px;opacity:.5}
-.hrow{flex:1 1 0;min-height:0;overflow:hidden}
-.hrow-in{display:flex;gap:16px;height:100%;width:max-content;animation:mq 90s linear infinite}
-.hrow.r1 .hrow-in{animation-direction:reverse;animation-duration:110s}
-.hrow.r2 .hrow-in{animation-duration:100s}
-.hrow.r3 .hrow-in{animation-direction:reverse;animation-duration:120s}
-.hrow figure{flex:0 0 auto;height:100%;aspect-ratio:1.5;border-radius:999px;overflow:hidden;background:#151515}
-.hrow figure.c{aspect-ratio:1;border-radius:50%}
-.hrow figure img{animation:none !important;transform:none !important}
-.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 50%,rgba(10,10,10,.55),rgba(10,10,10,0) 75%);pointer-events:none}
-.call-box{position:relative;z-index:2;width:min(780px,calc(100vw - 48px));background:rgba(8,8,8,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;border-radius:clamp(36px,4vw,64px);padding:clamp(40px,4.4vw,72px) clamp(32px,5vw,88px);display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:clamp(20px,2.2vw,32px);box-shadow:0 30px 90px rgba(0,0,0,.6)}
+/* HERO MOSAIC */
+.hero{background:#0a0a0a;padding:3px 3px 35px;height:100svh;min-height:680px;position:relative;z-index:0}
+.mosaic{display:grid;height:100%;gap:3px;grid-template-columns:repeat(24,1fr);grid-template-rows:repeat(12,1fr)}
+.mosaic figure img{position:absolute;inset:0;opacity:0;transition:opacity 1.4s cubic-bezier(.4,0,.2,1)}
+.mosaic figure img.on{opacity:1}
+
+.m0{grid-area:1/1/span 3/span 4}
+.m1{grid-area:1/5/span 3/span 2}
+.m2{grid-area:1/7/span 2/span 5}
+.m3{grid-area:1/12/span 3/span 2}
+.m4{grid-area:1/15/span 3/span 5}
+.m5{grid-area:1/20/span 3/span 2}
+.m6{grid-area:1/22/span 4/span 3}
+.m7{grid-area:3/7/span 1/span 3}
+.m8{grid-area:3/10/span 1/span 2}
+.m9{grid-area:1/14/span 3/span 1}
+.m10{grid-area:4/1/span 2/span 2}
+.m11{grid-area:4/3/span 4/span 4}
+.m12{grid-area:6/1/span 4/span 2}
+.m13{grid-area:8/3/span 2/span 2}
+.m14{grid-area:8/5/span 2/span 2}
+.m15{grid-area:4/19/span 4/span 3}
+.m16{grid-area:5/22/span 2/span 3}
+.m17{grid-area:7/22/span 3/span 3}
+.m18{grid-area:8/19/span 2/span 2}
+.m19{grid-area:8/21/span 2/span 1}
+.m20{grid-area:10/1/span 3/span 5}
+.m21{grid-area:10/6/span 3/span 2}
+.m22{grid-area:10/8/span 2/span 6}
+.m23{grid-area:10/14/span 3/span 3}
+.m24{grid-area:10/17/span 3/span 2}
+.m25{grid-area:10/19/span 3/span 6}
+.m26{grid-area:12/8/span 1/span 3}
+.m27{grid-area:12/11/span 1/span 3}
+.call-box{grid-area:4/7/span 6/span 12;background:#000;color:#fff;position:relative;overflow:hidden;border-radius:clamp(40px,4.6vw,84px);isolation:isolate;margin:calc(clamp(40px,4.6vw,84px) * -.45);z-index:3;box-shadow:0 0 0 6px #0a0a0a,0 30px 80px rgba(0,0,0,.55);padding:clamp(40px,4.4vw,80px) clamp(44px,5.6vw,108px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;gap:clamp(20px,2.2vw,36px)}
+.call-bg{position:absolute;inset:0;margin:0;z-index:0;background:#000}
+.call-bg img{opacity:0!important}.call-bg img.on{opacity:.22!important}
+.call-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 90% at 30% 50%,rgba(0,0,0,.6),rgba(0,0,0,.12))}
 .call,.sign{position:relative;z-index:1}
-.call{letter-spacing:-.03em;line-height:1.04;font-size:clamp(2.4rem,4.6vw,4.75rem);margin:0;color:#fff}
+.call{letter-spacing:-.035em;line-height:1.02;font-size:clamp(2.6rem,4.4vw,6rem);margin:0;color:#fff}
 .call b,.call i{display:block;font-style:normal;white-space:nowrap}
 .call b{font-weight:800}
 .call i{font-weight:200;letter-spacing:-.01em}
@@ -129,6 +154,7 @@ figure.play img{animation-play-state:running}
 figure:nth-of-type(4n+2) img{animation-name:trav-x;animation-duration:26s}
 figure:nth-of-type(4n+3) img{animation-name:kb-out;animation-duration:24s}
 figure:nth-of-type(4n+4) img{animation-name:trav-y;animation-duration:28s}
+.call-bg img{animation-name:trav-x;animation-duration:30s}
 
 /* BASTIDORES */
 .bgrid{display:grid;gap:var(--gap);grid-template-columns:repeat(6,1fr);grid-template-rows:240px 240px 240px;margin:0 12px}
@@ -230,16 +256,17 @@ main>section:not(.hero){border-radius:32px 32px 0 0;margin-top:-32px;position:re
 .evc-case{font-size:.8125rem;color:#bdbdbd}
 .evc .pill{align-self:flex-start;margin-top:var(--sp2)}
 
-/* equipamentos */
-.gear2{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp7);margin-top:var(--sp6);align-items:start}
-.gear-ph{position:sticky;top:112px;height:min(64vh,560px);border-radius:var(--r);overflow:hidden;background:#111}
+/* equipamentos: lista à direita troca a foto à esquerda */
+.gear2{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp6);margin-top:var(--sp6);align-items:stretch}
+.gear-ph{position:relative;min-height:520px;border-radius:var(--r);overflow:hidden;background:#111}
 .gear-ph-in img{position:absolute;inset:0;opacity:0;transform:scale(1.04);transition:opacity .7s ease,transform 1.2s ease}
 .gear-ph-in img.on{opacity:1;transform:scale(1)}
-.gear-li{list-style:none;padding:var(--sp6) 0}
-.gi{display:flex;gap:var(--sp3);align-items:flex-start;padding:var(--sp4) 0;opacity:.32;transition:opacity .4s ease;cursor:pointer}
+.gear-li{list-style:none;display:flex;flex-direction:column;justify-content:center}
+.gi{display:flex;gap:var(--sp3);align-items:flex-start;padding:var(--sp2) 0;opacity:.45;transition:opacity .35s ease;cursor:pointer}
+.gi:hover{opacity:.8}
 .gi.on{opacity:1}
-.gi h3{font-size:1.5rem;font-weight:700;letter-spacing:-.015em;line-height:1.2;margin:6px 0 var(--sp1)}
-.gi p{font-size:1rem;line-height:1.6;color:var(--mute);max-width:42ch}
+.gi h3{font-size:1.25rem;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin:4px 0 6px}
+.gi p{font-size:.9375rem;line-height:1.55;color:var(--mute);max-width:44ch}
 
 /* experiência */
 .pans{display:grid;gap:var(--sp3);padding:var(--sp6) max(16px,calc((100vw - 1280px)/2 + 32px)) 0}
@@ -321,7 +348,7 @@ footer h4{color:#fff;font-size:.9375rem;font-weight:700;margin-bottom:var(--sp2)
 footer ul{list-style:none;display:grid;gap:var(--sp1)}
 footer a{text-decoration:none}footer a:hover{color:#fff}
 .legal{margin-top:var(--sp6);display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--sp1);font-size:.8125rem}
-@media (prefers-reduced-motion:reduce){.pmq-in,.mq-in,.hrow-in{animation:none}.pan{position:relative;top:auto}}
+@media (prefers-reduced-motion:reduce){.pmq-in,.mq-in{animation:none}.pan{position:relative;top:auto}}
 
 .wa{position:fixed;right:24px;bottom:24px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .wa svg{width:30px;height:30px;fill:#fff}
@@ -332,14 +359,15 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   body{font-size:17px}
   .menu{display:none;position:absolute;top:84px;left:0;right:0;background:#111;flex-direction:column;padding:26px 32px;gap:20px}
   .menu.open{display:flex}.burger{display:block}.nav .btn{display:none}
-  .hero{height:100svh;min-height:600px}.hrows{gap:10px}.hrow-in{gap:10px}
-  .call-box{padding:44px 28px;border-radius:32px}.call{font-size:clamp(2.1rem,10vw,3rem)}
   
+  .hero{height:auto;min-height:0;padding:3px 3px 35px}
+  .mosaic{grid-template-columns:repeat(6,1fr);grid-template-rows:none;grid-auto-rows:62px;gap:3px}
+  #mosaic>figure{display:none}#mosaic>.m0{display:block;grid-area:1/1/span 3/span 3}#mosaic>.m2{display:block;grid-area:1/4/span 2/span 2}#mosaic>.m6{display:block;grid-area:1/6/span 3/span 1}#mosaic>.m7{display:block;grid-area:3/4/span 1/span 2}#mosaic>.m11{display:block;grid-area:10/1/span 3/span 2}#mosaic>.m15{display:block;grid-area:10/3/span 2/span 4}#mosaic>.m17{display:block;grid-area:12/3/span 1/span 2}#mosaic>.m19{display:block;grid-area:12/5/span 3/span 2}#mosaic>.m25{display:block;grid-area:13/1/span 2/span 4}.call-box{grid-area:4/1/span 6/span 6;padding:56px 30px;margin:-14px 10px}.call{font-size:clamp(2.1rem,10vw,3.1rem)}
   main>section:not(.hero){border-radius:24px 24px 0 0;margin-top:-24px;padding:80px 0}
   .intro-g,.gear2,.back2,.corp3,.faq3,.quote3,.ft{grid-template-columns:1fr;gap:var(--sp5)}
   .svc4{grid-template-columns:repeat(3,1fr);gap:var(--sp3) var(--sp2);margin-top:var(--sp6) !important}
   .head2{flex-direction:column;align-items:flex-start;gap:var(--sp3);margin-bottom:var(--sp5)}
-  .gear-ph{top:88px;height:40vh;z-index:2}.gear-li{padding:var(--sp3) 0}.gi{padding:var(--sp3) 0}
+  .gear-ph{min-height:320px}.gear-li{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--sp4)}.gi{padding:var(--sp2) 0}
   .pans{padding:var(--sp5) 16px 0}.pan{top:84px;height:72vh}.pan-t{left:var(--sp3);right:var(--sp3);bottom:var(--sp4)}.pan-ph::after{background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.1) 72%)}
   .back-ph{height:420px}.steps.two{grid-template-columns:1fr}
   .faq3 details p{padding-right:0}
@@ -347,7 +375,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   .evc{height:500px}
   section{padding:80px 0}
 }
-@media (max-width:560px){.wrap{padding:0 20px}.svc4{grid-template-columns:repeat(2,1fr)}.evc{flex-basis:84vw}.cs{flex-basis:80vw}}
+@media (max-width:560px){.gear-li{grid-template-columns:1fr}.wrap{padding:0 20px}.svc4{grid-template-columns:repeat(2,1fr)}.evc{flex-basis:84vw}.cs{flex-basis:80vw}}
 </style>
 </head>
 <body>
@@ -406,10 +434,40 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 <main>
 <!-- HERO MOSAICO -->
 <section class="hero" id="hero">
-  <div class="hrows" aria-hidden="true"><div class="hrow r0"><div class="hrow-in"><figure class="p"><img src="img/nobel.webp" alt="" loading="eager"></figure><figure class="c"><img src="img/publico-emocao.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/palco-cmaa-aereo.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/mesa-de-som.webp" alt="" loading="eager"></figure><figure class="c"><img src="img/festival-inverno.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/innovation-day.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/show-beams-vermelho.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/nobel.webp" alt="" loading="eager"></figure><figure class="c"><img src="img/publico-emocao.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/palco-cmaa-aereo.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/mesa-de-som.webp" alt="" loading="eager"></figure><figure class="c"><img src="img/festival-inverno.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/innovation-day.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/show-beams-vermelho.webp" alt="" loading="eager"></figure></div></div><div class="hrow r1"><div class="hrow-in"><figure class="c"><img src="img/talkshow.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/festival-publico.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/teatro-beams.webp" alt="" loading="eager"></figure><figure class="c"><img src="img/equipe-montagem.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/show-led-line-array.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/convencao-led.webp" alt="" loading="eager"></figure><figure class="c"><img src="img/publico-noite.webp" alt="" loading="eager"></figure><figure class="c"><img src="img/talkshow.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/festival-publico.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/teatro-beams.webp" alt="" loading="eager"></figure><figure class="c"><img src="img/equipe-montagem.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/show-led-line-array.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/convencao-led.webp" alt="" loading="eager"></figure><figure class="c"><img src="img/publico-noite.webp" alt="" loading="eager"></figure></div></div><div class="hrow r2"><div class="hrow-in"><figure class="p"><img src="img/dia-de-campo.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/festival-timbre-rig.webp" alt="" loading="eager"></figure><figure class="c"><img src="img/mesa-de-luz.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/confra-holding.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/gastro-rock.webp" alt="" loading="eager"></figure><figure class="c"><img src="img/estrutura-por-do-sol.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/show-aniversario-uberlandia.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/dia-de-campo.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/festival-timbre-rig.webp" alt="" loading="eager"></figure><figure class="c"><img src="img/mesa-de-luz.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/confra-holding.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/gastro-rock.webp" alt="" loading="eager"></figure><figure class="c"><img src="img/estrutura-por-do-sol.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/show-aniversario-uberlandia.webp" alt="" loading="eager"></figure></div></div><div class="hrow r3"><div class="hrow-in"><figure class="p"><img src="img/operacao-mesas.webp" alt="" loading="eager"></figure><figure class="c"><img src="img/festival.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/ecovias.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/mostra-artistica.webp" alt="" loading="eager"></figure><figure class="c"><img src="img/parque-alegria.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/cases-calegari.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/palco-ceu-aberto.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/operacao-mesas.webp" alt="" loading="eager"></figure><figure class="c"><img src="img/festival.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/ecovias.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/mostra-artistica.webp" alt="" loading="eager"></figure><figure class="c"><img src="img/parque-alegria.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/cases-calegari.webp" alt="" loading="eager"></figure><figure class="p"><img src="img/palco-ceu-aberto.webp" alt="" loading="eager"></figure></div></div></div>
-  <div class="call-box">
-    <h1 class="call" id="typed" aria-label="Experiências que o público leva para casa."><b>Experiências</b> <i>que o público</i> <b class="o">leva para casa.</b></h1>
-    <span class="sign"><svg class="lg" role="img" aria-label="Calegari Eventos"><use href="#lg-h"/></svg></span>
+  <div class="mosaic" id="mosaic">
+    <figure class="m0" data-imgs="nobel,teatro-beams,estrutura-por-do-sol"><img src="img/nobel.webp" alt="" class="on"></figure>
+    <figure class="m1" data-imgs="publico-emocao,equipe-montagem,show-aniversario-uberlandia"><img src="img/publico-emocao.webp" alt="" class="on"></figure>
+    <figure class="m2" data-imgs="palco-cmaa-aereo,show-led-line-array,operacao-mesas"><img src="img/palco-cmaa-aereo.webp" alt="" class="on"></figure>
+    <figure class="m3" data-imgs="mesa-de-som,convencao-led,festival"><img src="img/mesa-de-som.webp" alt="" class="on"></figure>
+    <figure class="m4" data-imgs="festival-inverno,publico-noite,ecovias"><img src="img/festival-inverno.webp" alt="" class="on"></figure>
+    <figure class="m5" data-imgs="innovation-day,dia-de-campo,mostra-artistica"><img src="img/innovation-day.webp" alt="" class="on"></figure>
+    <figure class="m6" data-imgs="show-beams-vermelho,festival-timbre-rig,parque-alegria"><img src="img/show-beams-vermelho.webp" alt="" class="on"></figure>
+    <figure class="m7" data-imgs="talkshow,mesa-de-luz,cases-calegari"><img src="img/talkshow.webp" alt="" class="on"></figure>
+    <figure class="m8" data-imgs="festival-publico,confra-holding,palco-ceu-aberto"><img src="img/festival-publico.webp" alt="" class="on"></figure>
+    <figure class="m9" data-imgs="teatro-beams,gastro-rock,nobel"><img src="img/teatro-beams.webp" alt="" class="on"></figure>
+    <figure class="m10" data-imgs="equipe-montagem,estrutura-por-do-sol,publico-emocao"><img src="img/equipe-montagem.webp" alt="" class="on"></figure>
+    <figure class="m11" data-imgs="show-led-line-array,show-aniversario-uberlandia,palco-cmaa-aereo"><img src="img/show-led-line-array.webp" alt="" class="on"></figure>
+    <figure class="m12" data-imgs="convencao-led,operacao-mesas,mesa-de-som"><img src="img/convencao-led.webp" alt="" class="on"></figure>
+    <figure class="m13" data-imgs="publico-noite,festival,festival-inverno"><img src="img/publico-noite.webp" alt="" class="on"></figure>
+    <figure class="m14" data-imgs="dia-de-campo,ecovias,innovation-day"><img src="img/dia-de-campo.webp" alt="" class="on"></figure>
+    <figure class="m15" data-imgs="festival-timbre-rig,mostra-artistica,show-beams-vermelho"><img src="img/festival-timbre-rig.webp" alt="" class="on"></figure>
+    <figure class="m16" data-imgs="mesa-de-luz,parque-alegria,talkshow"><img src="img/mesa-de-luz.webp" alt="" class="on"></figure>
+    <figure class="m17" data-imgs="confra-holding,cases-calegari,festival-publico"><img src="img/confra-holding.webp" alt="" class="on"></figure>
+    <figure class="m18" data-imgs="gastro-rock,palco-ceu-aberto,teatro-beams"><img src="img/gastro-rock.webp" alt="" class="on"></figure>
+    <figure class="m19" data-imgs="estrutura-por-do-sol,nobel,equipe-montagem"><img src="img/estrutura-por-do-sol.webp" alt="" class="on"></figure>
+    <figure class="m20" data-imgs="show-aniversario-uberlandia,publico-emocao,show-led-line-array"><img src="img/show-aniversario-uberlandia.webp" alt="" class="on"></figure>
+    <figure class="m21" data-imgs="operacao-mesas,palco-cmaa-aereo,convencao-led"><img src="img/operacao-mesas.webp" alt="" class="on"></figure>
+    <figure class="m22" data-imgs="festival,mesa-de-som,publico-noite"><img src="img/festival.webp" alt="" class="on"></figure>
+    <figure class="m23" data-imgs="ecovias,festival-inverno,dia-de-campo"><img src="img/ecovias.webp" alt="" class="on"></figure>
+    <figure class="m24" data-imgs="mostra-artistica,innovation-day,festival-timbre-rig"><img src="img/mostra-artistica.webp" alt="" class="on"></figure>
+    <figure class="m25" data-imgs="parque-alegria,show-beams-vermelho,mesa-de-luz"><img src="img/parque-alegria.webp" alt="" class="on"></figure>
+    <figure class="m26" data-imgs="cases-calegari,talkshow,confra-holding"><img src="img/cases-calegari.webp" alt="" class="on"></figure>
+    <figure class="m27" data-imgs="palco-ceu-aberto,festival-publico,gastro-rock"><img src="img/palco-ceu-aberto.webp" alt="" class="on"></figure>
+    <div class="call-box">
+      <figure class="call-bg" data-imgs="publico-noite,teatro-beams,palco-cmaa-aereo,festival-publico,show-beams-vermelho" aria-hidden="true"><img src="img/publico-noite.webp" alt="" class="on"></figure>
+      <h1 class="call" id="typed" aria-label="Experiências que o público leva para casa."><b>Experiências</b> <i>que o público</i> <b class="o">leva para casa.</b></h1>
+      <span class="sign"><svg class="lg" role="img" aria-label="Calegari Eventos"><use href="#lg-h"/></svg></span>
+    </div>
   </div>
 </section>
 
@@ -779,12 +837,15 @@ $$('.menu a').forEach(a => a.addEventListener('click', () => $('#menu').classLis
   }));
 })();
 
-/* equipamentos: a foto acompanha o item da lista */
+/* equipamentos: clique ou passe o mouse para trocar a foto; troca sozinha enquanto a seção está na tela */
 (() => {
   const items = $$('.gi'), imgs = $$('.gear-ph-in img'); if (!items.length) return;
-  const set = i => { items.forEach(x => x.classList.toggle('on', x.dataset.g === i)); imgs.forEach(x => x.classList.toggle('on', x.dataset.g === i)); };
-  const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) set(e.target.dataset.g); }), {rootMargin: '-45% 0px -45% 0px'});
-  items.forEach(x => { o.observe(x); x.addEventListener('click', () => set(x.dataset.g)); });
+  let cur = 0, paused = false, seen = false;
+  const set = i => { cur = +i; items.forEach(x => x.classList.toggle('on', +x.dataset.g === cur)); imgs.forEach(x => x.classList.toggle('on', +x.dataset.g === cur)); };
+  items.forEach(x => { x.addEventListener('click', () => set(x.dataset.g)); x.addEventListener('mouseenter', () => { paused = true; set(x.dataset.g); }); });
+  $('.gear-li').addEventListener('mouseleave', () => { paused = false; });
+  new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; }), {threshold: .3}).observe($('.gear2'));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (seen && !paused) set((cur + 1) % items.length); }, 3800);
 })();
 
 /* chamada digitada letra a letra */
@@ -808,6 +869,37 @@ $$('.menu a').forEach(a => a.addEventListener('click', () => $('#menu').classLis
     } else { pi++; ci = 0; setTimeout(step, 260); }
   };
   setTimeout(step, 450);
+})();
+
+/* hero: um bloco troca de foto a cada 300ms, sem repetir a foto dos vizinhos */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const src = n => (window.__I && __I['img/' + n + '.webp']) || ('img/' + n + '.webp');
+  const pool = [...new Set($$('#mosaic figure[data-imgs]').flatMap(f => f.dataset.imgs.split(',')))];
+  const tiles = $$('#mosaic > figure[data-imgs]');
+  tiles.forEach(f => { f._n = f.dataset.imgs.split(',')[0]; f._el = {[f._n]: f.querySelector('img')}; });
+  const bg = $('#mosaic .call-bg');
+  if (bg) { bg._k = 0; bg._list = bg.dataset.imgs.split(','); bg._els = [bg.querySelector('img')]; bg._list.slice(1).forEach(n => { const i = new Image(); i.src = src(n); i.alt = ''; bg.appendChild(i); bg._els.push(i); }); }
+  if (reduce) return;
+  const show = (f, n) => {
+    let el = f._el[n];
+    if (!el) { el = new Image(); el.src = src(n); el.alt = ''; el.decoding = 'async'; f.appendChild(el); f._el[n] = el; }
+    const prev = f._el[f._n]; f._busy = true;
+    el.style.zIndex = ++z; requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on')));
+    setTimeout(() => { prev.classList.remove('on'); f._busy = false; }, 1500); f._n = n;
+  };
+  let z = 1;
+  let last = -1;
+  setInterval(() => {
+    const vis = tiles.filter(t => t.offsetParent && !t._busy);
+    if (!vis.length) return;
+    let f; do { f = vis[Math.floor(Math.random() * vis.length)]; } while (vis.length > 1 && f === vis[last]); last = vis.indexOf(f);
+    const r = f.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const near = vis.filter(t => t !== f).map(t => { const q = t.getBoundingClientRect(); return [Math.hypot(q.left + q.width / 2 - cx, q.top + q.height / 2 - cy), t._n]; }).sort((x, y) => x[0] - y[0]).slice(0, 10).map(x => x[1]);
+    const opts = pool.filter(n => n !== f._n && !near.includes(n));
+    show(f, opts[Math.floor(Math.random() * opts.length)] || pool[Math.floor(Math.random() * pool.length)]);
+  }, 300);
+  if (bg) setInterval(() => { bg._els[bg._k].classList.remove('on'); bg._k = (bg._k + 1) % bg._els.length; bg._els[bg._k].classList.add('on'); }, 3200);
 })();
 
 /* movimento só quando a foto está visível (economiza processamento) */
