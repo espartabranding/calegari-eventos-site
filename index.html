@@ -132,7 +132,7 @@ header.s{background:#111}
 .m34{grid-area:7/10/span 1/span 2}
 .m35{grid-area:8/15/span 2/span 4}
 .mosaic{opacity:.74}
-.hero::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,10,0) 45%,rgba(10,10,10,.85) 82%,#0a0a0a 100%),linear-gradient(90deg,rgba(10,10,10,.72) 0%,rgba(10,10,10,.32) 50%,rgba(10,10,10,0) 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,10,.7) 0%,rgba(10,10,10,0) 20%),linear-gradient(180deg,rgba(10,10,10,0) 45%,rgba(10,10,10,.85) 82%,#0a0a0a 100%),linear-gradient(90deg,rgba(10,10,10,.72) 0%,rgba(10,10,10,.32) 50%,rgba(10,10,10,0) 100%)}
 .call-box{position:absolute;inset:0;z-index:3;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;gap:clamp(24px,2.6vw,40px);padding:0 max(32px,calc((100vw - 1280px)/2 + 32px))}
 .call-bg{position:absolute;inset:0;margin:0;z-index:0;background:#000}
 .call-bg img{opacity:0!important}.call-bg img.on{opacity:.22!important}
@@ -150,8 +150,8 @@ header.s{background:#111}
 .call span.ch{display:inline-block;animation:pop .28s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes pop{from{opacity:0;transform:translateY(.25em) scale(.9)}to{opacity:1;transform:none}}
 .sign .lg{height:clamp(48px,4vw,72px)}
-header{transform:translateY(-100%);transition:transform .45s ease,background .3s}
-header.s{transform:none}
+header{background:transparent;transition:background .35s ease,box-shadow .35s ease}
+header.s{background:rgba(10,10,10,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 
 
 /* movimento nas fotos: Ken Burns e traveling */
@@ -518,7 +518,6 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   </div>
   <div class="call-box">
       <h1 class="call" id="typed" aria-label="Experiências que o público leva para casa."><b>Experiências</b> <i>que o público</i> <b class="o">leva para casa.</b></h1>
-      <span class="sign"><svg class="lg" role="img" aria-label="Calegari Eventos"><use href="#lg-h"/></svg></span>
     </div>
 </section>
 
@@ -743,7 +742,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 $('#y').textContent = new Date().getFullYear();
-addEventListener('scroll', () => $('header').classList.toggle('s', scrollY > innerHeight * .6), {passive:true});
+addEventListener('scroll', () => $('header').classList.toggle('s', scrollY > innerHeight * .85), {passive:true});
 $$('.menu a').forEach(a => a.addEventListener('click', () => $('#menu').classList.remove('open')));
 
 
